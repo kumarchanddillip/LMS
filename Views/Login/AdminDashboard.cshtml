@@ -1,0 +1,6 @@
+<h2>Welcome admin @Context.Session.GetString("UserName") </h2>
+<p>Mobile No: @Context.Session.GetString("UserMobile")</p>
+@Context.Session.GetString("UserEmail")
+<a href="/Login/EditProfile">Edit Profile</a>
+<a href="/Login/StudentList">Manage Students</a>
+<a href="/Login/Logout">Logout</a>

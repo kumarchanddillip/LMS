@@ -1,0 +1,36 @@
+<h2>Add Question</h2>
+
+@if(ViewBag.Message != null)
+{ <script>alert('@ViewBag.Message');</script>
+}
+
+<form asp-action="AddQuestion" method="post">
+
+```
+Question:
+<input type="text" name="QuestionText" /><br/><br/>
+
+Option A:
+<input type="text" name="OptionA" /><br/><br/>
+
+Option B:
+<input type="text" name="OptionB" /><br/><br/>
+
+Option C:
+<input type="text" name="OptionC" /><br/><br/>
+
+Option D:
+<input type="text" name="OptionD" /><br/><br/>
+
+Correct Answer:
+<select name="CorrectAnswer">
+    <option value="A">A</option>
+    <option value="B">B</option>
+    <option value="C">C</option>
+    <option value="D">D</option>
+</select><br/><br/>
+
+<button type="submit">Add Question</button>
+```
+
+</form>

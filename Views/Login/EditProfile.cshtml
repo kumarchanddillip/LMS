@@ -1,0 +1,16 @@
+<h2>Edit Profile</h2>
+
+<form asp-action="EditProfile" method="post">
+
+    Name:
+    <input type="text" name="Name" value="@ViewBag.Name" /><br/><br/>
+
+    Mobile:
+    <input type="text" name="Mobile" value="@ViewBag.Mobile" /><br/><br/>
+    Email:
+    <input type="text" name="Email" value="@ViewBag.Email" /><br/><br/>
+
+
+    <button type="submit">Update</button>
+
+</form>

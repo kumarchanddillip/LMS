@@ -1,0 +1,19 @@
+<h2>Quiz Result</h2>
+
+<p>Total Questions: @ViewBag.Total</p>
+<p>Your Score: @ViewBag.Score</p>
+
+@if(ViewBag.Score == ViewBag.Total)
+{
+    <h3 style="color:green;">Excellent 🎉</h3>
+}
+else if(ViewBag.Score >= ViewBag.Total / 2)
+{
+    <h3 style="color:orange;">Good 👍</h3>
+}
+else
+{
+    <h3 style="color:red;">Try Again ❌</h3>
+}
+
+<a href="/Login/StartQuiz">Retry Quiz</a>

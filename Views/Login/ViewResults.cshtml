@@ -1,0 +1,120 @@
+@model List<LMS.Models.ResultModel>
+
+<h2>Student Results</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Email</th>
+        <th>Score</th>
+        <th>Total</th>
+        <th>Date</th>
+    </tr>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.Email</td>
+        <td>@item.Score</td>
+        <td>@item.Total</td>
+        <td>@item.ExamDate</td>
+    </tr>
+}
+</table>
+
+@* @model List<LMS.Models.ResultModel>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .table-container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #ff7e5f;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #ffe0d6;
+            transition: 0.3s;
+        }
+
+        .score {
+            font-weight: bold;
+            color: #2ecc71;
+        }
+
+        .low-score {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📊 Student Results</h2>
+
+<div class="table-container">
+    <table>
+        <tr>
+            <th>Email</th>
+            <th>Score</th>
+            <th>Total</th>
+            <th>Date</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            var scoreClass = item.Score >= (item.Total / 2) ? "score" : "low-score";
+
+            <tr>
+                <td>@item.Email</td>
+                <td class="@scoreClass">@item.Score</td>
+                <td>@item.Total</td>
+                <td>@item.ExamDate.ToString("dd MMM yyyy")</td>
+            </tr>
+        }
+    </table>
+</div>
+
+</body>
+</html> *@

@@ -1,0 +1,27 @@
+<h2>Student List</h2>
+
+@if(TempData["Message"] != null)
+{
+    <script>alert('@TempData["Message"]');</script>
+}
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Action</th>
+    </tr>
+
+@foreach(var item in Model)
+{
+    <tr>
+        <td>@item.Name</td>
+        <td>@item.Email</td>
+        <td>@item.Mobile</td>
+        <td>
+            <a href="/Login/EditStudent?email=@item.Email">Edit</a>
+        </td>
+    </tr>
+}
+</table>

@@ -1,0 +1,9 @@
+<h2>Welcome student @Context.Session.GetString("UserName") </h2>
+<p>Mobile No: @Context.Session.GetString("UserMobile")</p>
+@Context.Session.GetString("UserEmail")
+<a href="/Login/ChangePassword">Change Password</a>
+<a href="/Login/StartQuiz" style="padding:10px; background:blue; color:white; text-decoration:none;">
+    Start Quiz
+</a>
+
+<a href="/Login/Logout">Logout</a>

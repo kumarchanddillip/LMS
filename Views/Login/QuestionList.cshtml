@@ -1,0 +1,18 @@
+<h2>Question List</h2>
+
+<table border="1">
+    <tr>
+        <th>Question</th>
+        <th>Options</th>
+        <th>Answer</th>
+    </tr>
+
+@foreach(var q in Model)
+{ <tr> <td>@q.QuestionText</td> <td>
+A: @q.OptionA <br/>
+B: @q.OptionB <br/>
+C: @q.OptionC <br/>
+D: @q.OptionD </td> <td>@q.CorrectAnswer</td> </tr>
+}
+
+</table>

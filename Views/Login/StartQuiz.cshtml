@@ -1,0 +1,148 @@
+@* @foreach(var q in Model)
+{
+@q.QuestionText
+
+<input type="radio" name="q_@q.Id" value="A" /> @q.OptionA <br/>
+<input type="radio" name="q_@q.Id" value="B" /> @q.OptionB <br/>
+<input type="radio" name="q_@q.Id" value="C" /> @q.OptionC <br/>
+<input type="radio" name="q_@q.Id" value="D" /> @q.OptionD <br/><br/>
+
+}
+
+Submit Quiz *@
+
+
+
+@* @model List<LMS.Models.Question>
+
+<h2>Quiz</h2>
+
+<form asp-action="SubmitQuiz" method="post">
+
+@foreach (var q in Model)
+{
+    <p><b>Q.@q.Id: @q.QuestionText</b></p>
+
+    <input type="radio" name="answers[@q.Id]" value="A" /> @q.OptionA <br/>
+    <input type="radio" name="answers[@q.Id]" value="B" /> @q.OptionB <br/>
+    <input type="radio" name="answers[@q.Id]" value="C" /> @q.OptionC <br/>
+    <input type="radio" name="answers[@q.Id]" value="D" /> @q.OptionD <br/><br/>
+}
+
+<button type="submit">Submit Quiz</button>
+
+</form> *@
+
+@model List<LMS.Models.Question>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+        }
+
+        form {
+            width: 60%;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .question-box {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f4f7ff;
+            transition: 0.3s;
+        }
+
+        .question-box:hover {
+            background: #e0e7ff;
+        }
+
+        .question-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        label {
+            display: block;
+            padding: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        label:hover {
+            background: #dfe6ff;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #2575fc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1a5edb;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🎯 Quiz Time</h2>
+
+<form asp-action="SubmitQuiz" method="post">
+
+@foreach (var q in Model)
+{
+    <div class="question-box">
+        <p class="question-title">Q.@q.Id: @q.QuestionText</p>
+
+        <label>
+            <input type="radio" name="answers[@q.Id]" value="A" /> @q.OptionA
+        </label>
+
+        <label>
+            <input type="radio" name="answers[@q.Id]" value="B" /> @q.OptionB
+        </label>
+
+        <label>
+            <input type="radio" name="answers[@q.Id]" value="C" /> @q.OptionC
+        </label>
+
+        <label>
+            <input type="radio" name="answers[@q.Id]" value="D" /> @q.OptionD
+        </label>
+    </div>
+}
+
+<button type="submit">Submit Quiz</button>
+
+</form>
+
+</body>
+</html>
